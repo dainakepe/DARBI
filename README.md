@@ -1,6 +1,6 @@
 # DARBI
 
-„Dainas darbi” ir vienkāršs saskarnes prototips. Tas ir viens HTML fails, kas darbojas pārlūkā bez servera un bez instalēšanas. Prototipā izmanto tikai izdomātus testa datus.
+„Darbi” ir vienkāršs saskarnes prototips. Tas ir viens HTML fails, kas darbojas pārlūkā bez servera un bez instalēšanas. Prototipā izmanto tikai izdomātus testa datus.
 
 ## Kā atvērt
 
