@@ -13,10 +13,9 @@ Tiešsaistē (ja ieslēgts GitHub Pages): https://dainakepe.github.io/DARBI/
 
 ## Pašreizējais stāvoklis
 
-- Galvenē pa vidu ir virsraksts „Dainas darbi”.
-- Lapai ir galvene, navigācija ar trim sadaļām (Sākums, Saraksts, Iestatījumi) un satura daļa.
-- Sadaļas pagaidām ir tukšas.
-- Sadaļas pārslēdzas pēc adreses fragmenta (piemēram, `index.html#saraksts`).
+- Lapa ir notīrīta un gatava darbam no nulles.
+- Lapas vidū ir tikai virsraksts „Dainas darbi”.
+- Navigācijas, sadaļu un JavaScript pagaidām nav.
 
 ## Faili
 
