@@ -3,26 +3,1310 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DARBI</title>
+  <title>Dainas darbi – prototips</title>
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f5f6f8;
-      color: #1f2933;
+    :root {
+      --krasa-fons: #f5f6f8;
+      --krasa-virsma: #ffffff;
+      --krasa-teksts: #1f2933;
+      --krasa-pelekais: #52606d;
+      --krasa-akcents: #2f5d8a;
+      --krasa-robeza: #d9dee4;
+
+      /* Tāfeles krāsas */
+      --kolonnas-fons: #eef1f4;
+      --enas-mazas: 0 1px 2px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.06);
+      --enas-videjas: 0 4px 10px rgba(16, 24, 40, 0.10), 0 2px 4px rgba(16, 24, 40, 0.06);
+      --enas-lielas: 0 18px 36px rgba(16, 24, 40, 0.22), 0 6px 12px rgba(16, 24, 40, 0.12);
+
+      /* Kolonnu akcenta toņi: pelēkzils, dzintara, zaļš */
+      --jadara: #4a6585;
+      --jadara-gaiss: #e4ebf3;
+      --procesa: #b45309;
+      --procesa-josla: #e8a33d;
+      --procesa-gaiss: #fbf0dc;
+      --gatavs: #2f7d4a;
+      --gatavs-gaiss: #e2f1e7;
     }
 
-    h1 {
+    * { box-sizing: border-box; }
+
+    body {
       margin: 0;
-      font-size: 2.5rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--krasa-fons);
+      color: var(--krasa-teksts);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--krasa-akcents);
+      color: #fff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      opacity: 0.85;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      background: var(--krasa-virsma);
+      border-bottom: 1px solid var(--krasa-robeza);
+      padding: 0 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    nav a {
+      display: block;
+      padding: 12px 14px;
+      color: var(--krasa-teksts);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    nav a:hover { color: var(--krasa-akcents); }
+
+    nav a.aktivs {
+      color: var(--krasa-akcents);
+      border-bottom-color: var(--krasa-akcents);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .sadala {
+      background: var(--krasa-virsma);
+      border: 1px solid var(--krasa-robeza);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .sadala[hidden] { display: none; }
+
+    .sadala h2 { margin-top: 0; }
+
+    .tukss {
+      color: var(--krasa-pelekais);
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--krasa-pelekais);
+      font-size: 0.85rem;
+      padding: 24px 16px;
+    }
+
+    /* Teksts tikai ekrāna lasītājiem */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Pogas ---------- */
+
+    .poga {
+      font: inherit;
+      font-size: 1rem;
+      border-radius: 8px;
+      padding: 9px 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .poga:focus-visible,
+    .dzest:focus-visible,
+    .pievienot-poga:focus-visible {
+      outline: 3px solid var(--krasa-akcents);
+      outline-offset: 2px;
+    }
+
+    .poga-galvena {
+      background: var(--krasa-akcents);
+      color: #fff;
+    }
+
+    .poga-galvena:hover { background: #244a6f; }
+
+    .poga-sekundara {
+      background: var(--krasa-virsma);
+      color: var(--krasa-teksts);
+      border-color: var(--krasa-robeza);
+    }
+
+    .poga-sekundara:hover { background: #f0f2f5; }
+
+    /* ---------- Tāfeles galva ---------- */
+
+    .tafeles-galva {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+
+    .tafeles-galva h2 { margin: 0; font-size: 1.75rem; }
+
+    .tafeles-apraksts {
+      margin: 4px 0 0;
+      color: var(--krasa-pelekais);
+      font-size: 1.05rem;
+    }
+
+    /* ---------- Tāfele un kolonnas ---------- */
+
+    .tafele {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+      font-size: 1.05rem;
+    }
+
+    .kolonna {
+      --akcents: var(--jadara);
+      --akcents-josla: var(--jadara);
+      --akcents-gaiss: var(--jadara-gaiss);
+      background: var(--kolonnas-fons);
+      border-radius: 12px;
+      border-top: 5px solid var(--akcents-josla);
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      outline: 3px dashed transparent;
+      outline-offset: -3px;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+
+    .kolonna[data-kolonna="procesa"] {
+      --akcents: var(--procesa);
+      --akcents-josla: var(--procesa-josla);
+      --akcents-gaiss: var(--procesa-gaiss);
+    }
+
+    .kolonna[data-kolonna="gatavs"] {
+      --akcents: var(--gatavs);
+      --akcents-josla: var(--gatavs);
+      --akcents-gaiss: var(--gatavs-gaiss);
+    }
+
+    /* Mērķa kolonna vilkšanas laikā */
+    .kolonna.merkis {
+      background: var(--akcents-gaiss);
+      outline-color: var(--akcents);
+    }
+
+    .kolonnas-galva {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 10px;
+    }
+
+    .kolonnas-galva h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--akcents);
+    }
+
+    .skaits {
+      display: inline-block;
+      min-width: 2em;
+      padding: 1px 9px;
+      border-radius: 999px;
+      background: var(--akcents);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .kartisu-saraksts {
+      list-style: none;
+      margin: 0;
+      padding: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 72px;
+      flex: 1;
+    }
+
+    .kartisu-saraksts:empty::before {
+      content: "Šeit nav kartīšu. Ievelc kādu!";
+      display: block;
+      padding: 18px 12px;
+      border: 2px dashed #c5ccd5;
+      border-radius: 10px;
+      color: var(--krasa-pelekais);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Kartīte ---------- */
+
+    .kartite {
+      position: relative;
+      list-style: none;
+      background: var(--krasa-virsma);
+      border-radius: 10px;
+      border-left: 5px solid var(--akcents-josla);
+      box-shadow: var(--enas-mazas);
+      padding: 12px 12px 12px 14px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .kartite:hover { box-shadow: var(--enas-videjas); }
+
+    .kartite:focus-visible {
+      outline: 3px solid var(--krasa-akcents);
+      outline-offset: 2px;
+    }
+
+    .kartites-augsa {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Rokturis – pieskaroties tam, vilkšana sākas uzreiz (arī skārienekrānā) */
+    .rokturis {
+      flex: none;
+      width: 14px;
+      height: 22px;
+      margin-top: 3px;
+      touch-action: none;
+      background-image: radial-gradient(circle, #9aa5b1 1.6px, transparent 1.8px);
+      background-size: 7px 7px;
+      background-position: 0 1px;
+      cursor: grab;
+    }
+
+    .kartites-nosaukums {
+      flex: 1;
+      margin: 0;
+      font-weight: 650;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .dzest {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      margin: -6px -6px 0 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #7b8794;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .dzest:hover { background: #fde8e8; color: #b42318; }
+
+    .kartites-apraksts {
+      margin: 6px 0 0 22px;
+      color: var(--krasa-pelekais);
+      font-size: 0.97rem;
+      overflow-wrap: anywhere;
+    }
+
+    .kartites-persona {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 0 22px;
+      font-size: 0.95rem;
+      color: var(--krasa-teksts);
+    }
+
+    .iniciali {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Vieta, no kuras kartīte paņemta: kļūst caurspīdīga ar raustītu malu */
+    .kartite.vieta {
+      opacity: 0.4;
+      box-shadow: none;
+      outline: 2px dashed var(--akcents);
+      outline-offset: -2px;
+    }
+
+    /* Kartītes kopija, kas seko pelei vai pirkstam: “paceļas” */
+    .kartite.ena {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 1000;
+      margin: 0;
+      pointer-events: none;
+      box-shadow: var(--enas-lielas);
+      cursor: grabbing;
+      transition: none;
+      will-change: transform;
+    }
+
+    body.velk,
+    body.velk * { cursor: grabbing !important; }
+
+    /* Īss izgaismojums pēc nolikšanas vai pārvietošanas */
+    .kartite.nolikta { animation: nolikta 0.7s ease; }
+
+    @keyframes nolikta {
+      0% { box-shadow: 0 0 0 4px var(--akcents-josla); }
+      100% { box-shadow: var(--enas-mazas); }
+    }
+
+    /* ---------- Kartītes pievienošana ---------- */
+
+    .pievienot { margin-top: 10px; }
+
+    .pievienot-poga {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      text-align: left;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--krasa-pelekais);
+      cursor: pointer;
+    }
+
+    .pievienot-poga:hover {
+      background: rgba(31, 41, 51, 0.07);
+      color: var(--krasa-teksts);
+    }
+
+    .pievienot-forma {
+      background: var(--krasa-virsma);
+      border-radius: 10px;
+      box-shadow: var(--enas-mazas);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pievienot-forma[hidden] { display: none; }
+
+    .pievienot-forma label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--krasa-pelekais);
+    }
+
+    .pievienot-forma input,
+    .pievienot-forma select {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 8px 10px;
+      border: 1px solid #b8c2cc;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--krasa-teksts);
+    }
+
+    .pievienot-forma input:focus,
+    .pievienot-forma select:focus {
+      outline: 3px solid rgba(47, 93, 138, 0.35);
+      border-color: var(--krasa-akcents);
+    }
+
+    .pievienot-forma input[aria-invalid="true"] { border-color: #b42318; }
+
+    .kluda {
+      margin: 0;
+      color: #b42318;
+      font-size: 0.9rem;
+    }
+
+    .kluda:empty { display: none; }
+
+    .formas-pogas {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* ---------- Paziņojums par dzēšanu ---------- */
+
+    .pazinojums {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100% - 32px);
+      padding: 12px 12px 12px 18px;
+      border-radius: 10px;
+      background: #1f2933;
+      color: #fff;
+      box-shadow: var(--enas-lielas);
+      font-size: 1rem;
+    }
+
+    .pazinojums[hidden] { display: none; }
+
+    .pazinojums button {
+      font: inherit;
+      font-weight: 700;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: #fff;
+      color: #1f2933;
+      cursor: pointer;
+    }
+
+    .pazinojums button:focus-visible {
+      outline: 3px solid #8fb8e0;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Šauri ekrāni: kolonnas viena zem otras ---------- */
+
+    @media (max-width: 800px) {
+      main { margin: 16px auto; padding: 0 10px; }
+      .sadala { padding: 16px; }
+      .tafele { grid-template-columns: 1fr; gap: 16px; }
+      .kolonna { min-height: 0; }
+      .tafeles-galva h2 { font-size: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kolonna, .kartite { transition: none; }
+      .kartite.nolikta { animation: none; }
     }
   </style>
 </head>
 <body>
-  <h1>DARBI</h1>
+  <header>
+    <h1>Dainas darbi</h1>
+    <p>Prototips · izmanto tikai izdomātus testa datus</p>
+  </header>
+
+  <nav aria-label="Galvenā navigācija">
+    <ul>
+      <li><a href="#sakums" class="aktivs">Sākums</a></li>
+      <li><a href="#saraksts">Saraksts</a></li>
+      <li><a href="#iestatijumi">Iestatījumi</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="sakums" class="sadala">
+      <div class="tafeles-galva">
+        <div>
+          <h2>Darbu tāfele</h2>
+          <p class="tafeles-apraksts">Velc kartītes starp kolonnām vai maini to secību. Izmaiņas saglabājas šajā pārlūkā.</p>
+        </div>
+        <button type="button" class="poga poga-sekundara" id="atjaunot-demo"
+                aria-label="Atjaunot demo datus – atgriezt sākotnējās testa kartītes">↺ Atjaunot demo datus</button>
+      </div>
+
+      <p id="tafeles-palidziba" class="sr-only">
+        Lai pārvietotu kartīti uz blakus kolonnu, spied Alt un bultiņu pa kreisi vai pa labi.
+        Alt un bultiņa uz augšu vai uz leju maina secību kolonnā. Taustiņš Delete izdzēš kartīti.
+      </p>
+
+      <div class="tafele" id="tafele"></div>
+      <noscript><p class="tukss">Tāfelei nepieciešams JavaScript.</p></noscript>
+    </section>
+
+    <section id="saraksts" class="sadala" hidden>
+      <h2>Saraksts</h2>
+      <p class="tukss">Šeit vēl nav satura.</p>
+    </section>
+
+    <section id="iestatijumi" class="sadala" hidden>
+      <h2>Iestatījumi</h2>
+      <p class="tukss">Šeit vēl nav satura.</p>
+    </section>
+  </main>
+
+  <footer>Dainas darbi · prototips</footer>
+
+  <!-- Paziņojums pēc kartītes dzēšanas (ar iespēju atsaukt) -->
+  <div class="pazinojums" id="pazinojums" hidden>
+    <span id="pazinojuma-teksts"></span>
+    <button type="button" id="atsaukt" aria-label="Atsaukt kartītes dzēšanu">Atsaukt</button>
+  </div>
+
+  <!-- Paziņojumi ekrāna lasītājiem -->
+  <div class="sr-only" id="pazinojumi-lasitajam" aria-live="polite"></div>
+
+  <script>
+    // Vienkārša sadaļu pārslēgšana pēc adreses #fragmenta (bez servera).
+    function raditSadalu() {
+      const id = (location.hash || "#sakums").slice(1);
+      const sadalas = document.querySelectorAll(".sadala");
+      const merkis = document.getElementById(id) ? id : "sakums";
+
+      sadalas.forEach(function (s) {
+        s.hidden = s.id !== merkis;
+      });
+
+      document.querySelectorAll("nav a").forEach(function (a) {
+        a.classList.toggle("aktivs", a.getAttribute("href") === "#" + merkis);
+      });
+    }
+
+    window.addEventListener("hashchange", raditSadalu);
+    raditSadalu();
+
+    // =====================================================================
+    // Darbu tāfele
+    // =====================================================================
+    (function () {
+      "use strict";
+
+      const GLABATUVES_ATSLEGA = "dainas-darbi-tafele-v1";
+
+      const KOLONNAS = [
+        { id: "jadara", nosaukums: "Jādara" },
+        { id: "procesa", nosaukums: "Procesā" },
+        { id: "gatavs", nosaukums: "Gatavs" }
+      ];
+
+      // Izdomātas personas (testa dati)
+      const PERSONAS = ["Laura K.", "Edgars P.", "Sanita V.", "Roberts L.", "Ieva M."];
+      const PERSONU_KRASAS = ["#5b6bbf", "#0f7b8a", "#a24f8c", "#6a7a2a", "#b4532a"];
+
+      // Sākotnējās demo kartītes (izdomāti testa dati)
+      const DEMO_DATI = {
+        jadara: [
+          { id: "d1", nosaukums: "Sagatavot atskaiti", apraksts: "Ceturkšņa atskaite vadībai", atbildigais: "Laura K." },
+          { id: "d2", nosaukums: "Saskaņot budžetu", apraksts: "Nākamā gada budžeta projekts", atbildigais: "Edgars P." },
+          { id: "d3", nosaukums: "Izplānot komandas sapulci", apraksts: "", atbildigais: "Ieva M." }
+        ],
+        procesa: [
+          { id: "d4", nosaukums: "Atjaunināt mājaslapu", apraksts: "Jaunās sadaļas teksti un attēli", atbildigais: "Sanita V." },
+          { id: "d5", nosaukums: "Pārskatīt līgumu veidnes", apraksts: "Pārbaudīt, vai veidnes ir aktuālas", atbildigais: "Roberts L." }
+        ],
+        gatavs: [
+          { id: "d6", nosaukums: "Nosūtīt ielūgumus", apraksts: "Semināra dalībniekiem", atbildigais: "Ieva M." },
+          { id: "d7", nosaukums: "Sakārtot dokumentu arhīvu", apraksts: "", atbildigais: "Laura K." }
+        ]
+      };
+
+      const tafele = document.getElementById("tafele");
+      const lasitajaRegions = document.getElementById("pazinojumi-lasitajam");
+      const pazinojums = document.getElementById("pazinojums");
+      const pazinojumaTeksts = document.getElementById("pazinojuma-teksts");
+
+      let stavoklis = ieladet();
+      let pedejaDzesta = null;
+      let pazinojumaTaimeris = null;
+
+      // ------------------------------------------------------------------
+      // Stāvoklis un localStorage
+      // ------------------------------------------------------------------
+
+      function demoKopija() {
+        return JSON.parse(JSON.stringify(DEMO_DATI));
+      }
+
+      function ieladet() {
+        try {
+          const teksts = localStorage.getItem(GLABATUVES_ATSLEGA);
+          if (teksts) {
+            const dati = JSON.parse(teksts);
+            if (irDerigsStavoklis(dati)) return dati;
+          }
+        } catch (e) {
+          // localStorage nav pieejams vai dati bojāti – izmantojam demo datus
+        }
+        return demoKopija();
+      }
+
+      function irDerigsStavoklis(dati) {
+        if (!dati || typeof dati !== "object") return false;
+        return KOLONNAS.every(function (k) {
+          return Array.isArray(dati[k.id]) && dati[k.id].every(function (c) {
+            return c && typeof c.id === "string" && typeof c.nosaukums === "string";
+          });
+        });
+      }
+
+      function saglabat() {
+        try {
+          localStorage.setItem(GLABATUVES_ATSLEGA, JSON.stringify(stavoklis));
+        } catch (e) {
+          // Ja saglabāt nevar (piemēram, privātais režīms), tāfele strādā bez saglabāšanas
+        }
+      }
+
+      function jaunsId() {
+        return "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function atrastKartiti(id) {
+        for (const k of KOLONNAS) {
+          const indekss = stavoklis[k.id].findIndex(function (c) { return c.id === id; });
+          if (indekss !== -1) return { kolonna: k.id, indekss: indekss, kartite: stavoklis[k.id][indekss] };
+        }
+        return null;
+      }
+
+      function kolonnasNosaukums(id) {
+        return KOLONNAS.find(function (k) { return k.id === id; }).nosaukums;
+      }
+
+      // Latviešu valodas skaitļa forma: 1 kartīte, 2 kartītes, 0 kartīšu
+      function kartisuForma(n) {
+        if (n === 0) return "0 kartīšu";
+        if (n % 10 === 1 && n % 100 !== 11) return n + " kartīte";
+        return n + " kartītes";
+      }
+
+      function pazinot(teksts) {
+        lasitajaRegions.textContent = "";
+        setTimeout(function () { lasitajaRegions.textContent = teksts; }, 50);
+      }
+
+      // ------------------------------------------------------------------
+      // Kolonnu izveide (vienreiz)
+      // ------------------------------------------------------------------
+
+      function izveidotKolonnas() {
+        KOLONNAS.forEach(function (k) {
+          const kolonna = document.createElement("section");
+          kolonna.className = "kolonna";
+          kolonna.dataset.kolonna = k.id;
+          kolonna.setAttribute("aria-labelledby", "virsraksts-" + k.id);
+
+          kolonna.innerHTML =
+            '<div class="kolonnas-galva">' +
+              '<h3 id="virsraksts-' + k.id + '">' +
+                '<span>' + k.nosaukums + '</span>' +
+                '<span class="skaits" aria-hidden="true">0</span>' +
+                '<span class="sr-only skaits-teksts"></span>' +
+              '</h3>' +
+            '</div>' +
+            '<ul class="kartisu-saraksts" aria-labelledby="virsraksts-' + k.id + '"></ul>' +
+            '<div class="pievienot">' +
+              '<button type="button" class="pievienot-poga" aria-expanded="false" ' +
+                'aria-controls="forma-' + k.id + '" ' +
+                'aria-label="Pievienot kartīti kolonnā ' + k.nosaukums + '">+ Pievienot kartīti</button>' +
+              '<form class="pievienot-forma" id="forma-' + k.id + '" hidden novalidate>' +
+                '<label for="nosaukums-' + k.id + '">Nosaukums</label>' +
+                '<input type="text" id="nosaukums-' + k.id + '" name="nosaukums" maxlength="80" ' +
+                  'autocomplete="off" placeholder="Piemēram, Sagatavot prezentāciju">' +
+                '<p class="kluda" id="kluda-' + k.id + '" aria-live="polite"></p>' +
+                '<label for="apraksts-' + k.id + '">Apraksts (nav obligāts)</label>' +
+                '<input type="text" id="apraksts-' + k.id + '" name="apraksts" maxlength="120" autocomplete="off">' +
+                '<label for="persona-' + k.id + '">Atbildīgā persona</label>' +
+                '<select id="persona-' + k.id + '" name="atbildigais">' +
+                  PERSONAS.map(function (p) { return "<option>" + p + "</option>"; }).join("") +
+                '</select>' +
+                '<div class="formas-pogas">' +
+                  '<button type="submit" class="poga poga-galvena">Pievienot</button>' +
+                  '<button type="button" class="poga poga-sekundara atcelt" ' +
+                    'aria-label="Atcelt kartītes pievienošanu">Atcelt</button>' +
+                '</div>' +
+              '</form>' +
+            '</div>';
+
+          tafele.appendChild(kolonna);
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // Attēlošana
+      // ------------------------------------------------------------------
+
+      function personasKrasa(vards) {
+        let summa = 0;
+        for (let i = 0; i < vards.length; i++) summa += vards.charCodeAt(i);
+        return PERSONU_KRASAS[summa % PERSONU_KRASAS.length];
+      }
+
+      function iniciali(vards) {
+        return vards.split(/\s+/).map(function (d) { return d.charAt(0); }).join("").slice(0, 2).toUpperCase();
+      }
+
+      function izveidotKartiti(dati) {
+        const li = document.createElement("li");
+        li.className = "kartite";
+        li.tabIndex = 0;
+        li.dataset.id = dati.id;
+        li.setAttribute("aria-describedby", "tafeles-palidziba");
+
+        const augsa = document.createElement("div");
+        augsa.className = "kartites-augsa";
+
+        const rokturis = document.createElement("span");
+        rokturis.className = "rokturis";
+        rokturis.setAttribute("aria-hidden", "true");
+        rokturis.title = "Velc, lai pārvietotu";
+
+        const nosaukums = document.createElement("p");
+        nosaukums.className = "kartites-nosaukums";
+        nosaukums.textContent = dati.nosaukums;
+
+        const dzest = document.createElement("button");
+        dzest.type = "button";
+        dzest.className = "dzest";
+        dzest.textContent = "×";
+        dzest.setAttribute("aria-label", "Dzēst kartīti „" + dati.nosaukums + "”");
+        dzest.title = "Dzēst kartīti";
+
+        augsa.append(rokturis, nosaukums, dzest);
+        li.appendChild(augsa);
+
+        if (dati.apraksts) {
+          const apraksts = document.createElement("p");
+          apraksts.className = "kartites-apraksts";
+          apraksts.textContent = dati.apraksts;
+          li.appendChild(apraksts);
+        }
+
+        if (dati.atbildigais) {
+          const persona = document.createElement("div");
+          persona.className = "kartites-persona";
+
+          const aplis = document.createElement("span");
+          aplis.className = "iniciali";
+          aplis.setAttribute("aria-hidden", "true");
+          aplis.style.background = personasKrasa(dati.atbildigais);
+          aplis.textContent = iniciali(dati.atbildigais);
+
+          const vards = document.createElement("span");
+          vards.innerHTML = '<span class="sr-only">Atbildīgā persona: </span>';
+          vards.appendChild(document.createTextNode(dati.atbildigais));
+
+          persona.append(aplis, vards);
+          li.appendChild(persona);
+        }
+
+        return li;
+      }
+
+      function attelot() {
+        KOLONNAS.forEach(function (k) {
+          const kolonna = kolonnasElements(k.id);
+          const saraksts = kolonna.querySelector(".kartisu-saraksts");
+          saraksts.replaceChildren.apply(saraksts, stavoklis[k.id].map(izveidotKartiti));
+        });
+        atjaunotSkaitus();
+      }
+
+      // Skaitus ņem no DOM, lai tie mainās arī vilkšanas laikā
+      function atjaunotSkaitus() {
+        KOLONNAS.forEach(function (k) {
+          const kolonna = kolonnasElements(k.id);
+          const n = kolonna.querySelectorAll(".kartisu-saraksts > .kartite").length;
+          kolonna.querySelector(".skaits").textContent = n;
+          kolonna.querySelector(".skaits-teksts").textContent = ", " + kartisuForma(n);
+        });
+      }
+
+      function kolonnasElements(id) {
+        return tafele.querySelector('.kolonna[data-kolonna="' + id + '"]');
+      }
+
+      function kartitesElements(id) {
+        return tafele.querySelector('.kartite[data-id="' + id + '"]');
+      }
+
+      function izgaismot(id) {
+        const el = kartitesElements(id);
+        if (!el) return;
+        el.classList.remove("nolikta");
+        void el.offsetWidth; // restartē animāciju
+        el.classList.add("nolikta");
+        setTimeout(function () { el.classList.remove("nolikta"); }, 800);
+      }
+
+      // Pēc vilkšanas nolasa jauno secību no DOM
+      function nolasitNoDom() {
+        const visas = {};
+        KOLONNAS.forEach(function (k) {
+          stavoklis[k.id].forEach(function (c) { visas[c.id] = c; });
+        });
+        const jauns = {};
+        KOLONNAS.forEach(function (k) {
+          const ids = Array.from(kolonnasElements(k.id).querySelectorAll(".kartisu-saraksts > .kartite"))
+            .map(function (el) { return el.dataset.id; });
+          jauns[k.id] = ids.map(function (id) { return visas[id]; }).filter(Boolean);
+        });
+        return jauns;
+      }
+
+      // ------------------------------------------------------------------
+      // Pievienošana, dzēšana, demo datu atjaunošana
+      // ------------------------------------------------------------------
+
+      function atvertFormu(kolonna) {
+        const poga = kolonna.querySelector(".pievienot-poga");
+        const forma = kolonna.querySelector(".pievienot-forma");
+        poga.hidden = true;
+        poga.setAttribute("aria-expanded", "true");
+        forma.hidden = false;
+        forma.elements.nosaukums.focus();
+      }
+
+      function aizvertFormu(kolonna, fokusetPogu) {
+        const poga = kolonna.querySelector(".pievienot-poga");
+        const forma = kolonna.querySelector(".pievienot-forma");
+        forma.reset();
+        forma.elements.nosaukums.removeAttribute("aria-invalid");
+        forma.querySelector(".kluda").textContent = "";
+        forma.hidden = true;
+        poga.hidden = false;
+        poga.setAttribute("aria-expanded", "false");
+        if (fokusetPogu) poga.focus();
+      }
+
+      function pievienotKartiti(kolonna) {
+        const forma = kolonna.querySelector(".pievienot-forma");
+        const ievade = forma.elements.nosaukums;
+        const nosaukums = ievade.value.trim();
+
+        if (!nosaukums) {
+          ievade.setAttribute("aria-invalid", "true");
+          ievade.setAttribute("aria-describedby", forma.querySelector(".kluda").id);
+          forma.querySelector(".kluda").textContent = "Ievadi kartītes nosaukumu.";
+          ievade.focus();
+          return;
+        }
+
+        const kartite = {
+          id: jaunsId(),
+          nosaukums: nosaukums,
+          apraksts: forma.elements.apraksts.value.trim(),
+          atbildigais: forma.elements.atbildigais.value
+        };
+
+        const kolonnasId = kolonna.dataset.kolonna;
+        stavoklis[kolonnasId].push(kartite);
+        saglabat();
+        attelot();
+        aizvertFormu(kolonna, true);
+        izgaismot(kartite.id);
+        pazinot("Kartīte „" + nosaukums + "” pievienota kolonnā " + kolonnasNosaukums(kolonnasId) + ".");
+      }
+
+      function dzestKartiti(id) {
+        const atrasta = atrastKartiti(id);
+        if (!atrasta) return;
+
+        // Pēc dzēšanas fokusu pārliek uz blakus kartīti vai pievienošanas pogu
+        const saraksts = stavoklis[atrasta.kolonna];
+        const blakus = saraksts[atrasta.indekss + 1] || saraksts[atrasta.indekss - 1];
+
+        saraksts.splice(atrasta.indekss, 1);
+        pedejaDzesta = atrasta;
+        saglabat();
+        attelot();
+
+        if (blakus) kartitesElements(blakus.id).focus();
+        else kolonnasElements(atrasta.kolonna).querySelector(".pievienot-poga").focus();
+
+        raditPazinojumu("Kartīte „" + atrasta.kartite.nosaukums + "” izdzēsta.");
+        pazinot("Kartīte „" + atrasta.kartite.nosaukums + "” izdzēsta. Lai atsauktu, izmanto pogu Atsaukt lapas apakšā.");
+      }
+
+      function atsauktDzesanu() {
+        if (!pedejaDzesta) return;
+        const d = pedejaDzesta;
+        pedejaDzesta = null;
+        const indekss = Math.min(d.indekss, stavoklis[d.kolonna].length);
+        stavoklis[d.kolonna].splice(indekss, 0, d.kartite);
+        saglabat();
+        attelot();
+        pasleptPazinojumu();
+        const el = kartitesElements(d.kartite.id);
+        if (el) el.focus();
+        izgaismot(d.kartite.id);
+        pazinot("Kartīte „" + d.kartite.nosaukums + "” atjaunota.");
+      }
+
+      function raditPazinojumu(teksts) {
+        pazinojumaTeksts.textContent = teksts;
+        pazinojums.hidden = false;
+        clearTimeout(pazinojumaTaimeris);
+        pazinojumaTaimeris = setTimeout(pasleptPazinojumu, 7000);
+      }
+
+      function pasleptPazinojumu() {
+        clearTimeout(pazinojumaTaimeris);
+        pazinojums.hidden = true;
+      }
+
+      document.getElementById("atsaukt").addEventListener("click", atsauktDzesanu);
+
+      document.getElementById("atjaunot-demo").addEventListener("click", function () {
+        if (!window.confirm("Atjaunot demo datus? Visas pašreizējās izmaiņas tāfelē tiks aizstātas ar sākotnējām testa kartītēm.")) return;
+        stavoklis = demoKopija();
+        pedejaDzesta = null;
+        pasleptPazinojumu();
+        saglabat();
+        tafele.querySelectorAll(".kolonna").forEach(function (k) { aizvertFormu(k, false); });
+        attelot();
+        pazinot("Demo dati atjaunoti.");
+      });
+
+      // Klikšķi tāfelē (deleģēti)
+      tafele.addEventListener("click", function (e) {
+        const kolonna = e.target.closest(".kolonna");
+        if (!kolonna) return;
+
+        if (e.target.closest(".dzest")) {
+          dzestKartiti(e.target.closest(".kartite").dataset.id);
+        } else if (e.target.closest(".pievienot-poga")) {
+          atvertFormu(kolonna);
+        } else if (e.target.closest(".atcelt")) {
+          aizvertFormu(kolonna, true);
+        }
+      });
+
+      tafele.addEventListener("submit", function (e) {
+        e.preventDefault();
+        pievienotKartiti(e.target.closest(".kolonna"));
+      });
+
+      // ------------------------------------------------------------------
+      // Tastatūra: Alt + bultiņas, Delete, Escape
+      // ------------------------------------------------------------------
+
+      tafele.addEventListener("keydown", function (e) {
+        // Escape formā aizver to
+        if (e.key === "Escape" && e.target.closest(".pievienot-forma")) {
+          e.preventDefault();
+          aizvertFormu(e.target.closest(".kolonna"), true);
+          return;
+        }
+
+        const el = e.target;
+        if (!el.classList || !el.classList.contains("kartite")) return;
+
+        if (e.key === "Delete") {
+          e.preventDefault();
+          dzestKartiti(el.dataset.id);
+          return;
+        }
+
+        if (!e.altKey) return;
+        const atrasta = atrastKartiti(el.dataset.id);
+        if (!atrasta) return;
+
+        const kolonnasIndekss = KOLONNAS.findIndex(function (k) { return k.id === atrasta.kolonna; });
+        const saraksts = stavoklis[atrasta.kolonna];
+        let zina = "";
+
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          // Alt + ← / → – noņemam pārlūka “atpakaļ/uz priekšu” darbību
+          e.preventDefault();
+          const merkaIndekss = kolonnasIndekss + (e.key === "ArrowLeft" ? -1 : 1);
+          if (merkaIndekss < 0 || merkaIndekss >= KOLONNAS.length) return;
+          const merkis = KOLONNAS[merkaIndekss].id;
+          saraksts.splice(atrasta.indekss, 1);
+          stavoklis[merkis].push(atrasta.kartite);
+          zina = "Kartīte „" + atrasta.kartite.nosaukums + "” pārvietota uz kolonnu " +
+            KOLONNAS[merkaIndekss].nosaukums + ".";
+        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          const jaunais = atrasta.indekss + (e.key === "ArrowUp" ? -1 : 1);
+          if (jaunais < 0 || jaunais >= saraksts.length) return;
+          saraksts.splice(atrasta.indekss, 1);
+          saraksts.splice(jaunais, 0, atrasta.kartite);
+          zina = "Kartīte „" + atrasta.kartite.nosaukums + "” ir " + (jaunais + 1) +
+            ". vietā no " + saraksts.length + ".";
+        } else {
+          return;
+        }
+
+        saglabat();
+        attelot();
+        const jaunaisEl = kartitesElements(atrasta.kartite.id);
+        jaunaisEl.focus();
+        jaunaisEl.scrollIntoView({ block: "nearest" });
+        izgaismot(atrasta.kartite.id);
+        pazinot(zina);
+      });
+
+      // ------------------------------------------------------------------
+      // Vilkšana ar Pointer Events (pele, pildspalva, skāriens)
+      // ------------------------------------------------------------------
+      // Pele/pildspalva: vilkšana sākas pēc neliela pārvietojuma.
+      // Skāriens: pieskaroties rokturim – uzreiz; citur uz kartītes –
+      // pēc īsas pieturēšanas (lai lapu joprojām var ritināt ar pirkstu).
+
+      const SLIEKSNIS_PELE = 5;      // pikseļi
+      const SLIEKSNIS_SKARIENS = 10; // pikseļi
+      const PIETURESANAS_LAIKS = 250; // milisekundes
+      const RITINASANAS_MALA = 70;   // pikseļi no ekrāna malas
+
+      let vilk = null;
+
+      tafele.addEventListener("pointerdown", function (e) {
+        if (vilk) return;
+        const kartite = e.target.closest(".kartite");
+        if (!kartite || e.target.closest("button, input, select, textarea, a")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+
+        vilk = {
+          kartite: kartite,
+          pointerId: e.pointerId,
+          skariens: e.pointerType === "touch",
+          sakumsX: e.clientX,
+          sakumsY: e.clientY,
+          x: e.clientX,
+          y: e.clientY,
+          aktiva: false,
+          taimeris: null,
+          ena: null,
+          kadrs: null
+        };
+
+        if (vilk.skariens) {
+          if (e.target.closest(".rokturis")) {
+            saktVilksanu();
+          } else {
+            vilk.taimeris = setTimeout(saktVilksanu, PIETURESANAS_LAIKS);
+          }
+        }
+      });
+
+      document.addEventListener("pointermove", function (e) {
+        if (!vilk || e.pointerId !== vilk.pointerId) return;
+        vilk.x = e.clientX;
+        vilk.y = e.clientY;
+
+        if (!vilk.aktiva) {
+          const attalums = Math.hypot(vilk.x - vilk.sakumsX, vilk.y - vilk.sakumsY);
+          if (vilk.skariens) {
+            // Pirksts pakustējās pirms pieturēšanas beigām – tā ir ritināšana
+            if (attalums > SLIEKSNIS_SKARIENS) atceltGaidisanu();
+          } else if (attalums > SLIEKSNIS_PELE) {
+            saktVilksanu();
+          }
+          return;
+        }
+
+        e.preventDefault();
+        parvietotEnu();
+        atjaunotVietu();
+      });
+
+      document.addEventListener("pointerup", function (e) {
+        if (!vilk || e.pointerId !== vilk.pointerId) return;
+        if (vilk.aktiva) beigtVilksanu(true);
+        else atceltGaidisanu();
+      });
+
+      document.addEventListener("pointercancel", function (e) {
+        if (!vilk || e.pointerId !== vilk.pointerId) return;
+        if (vilk.aktiva) beigtVilksanu(false);
+        else atceltGaidisanu();
+      });
+
+      // Kamēr velk ar pirkstu, lapa nedrīkst ritināties
+      document.addEventListener("touchmove", function (e) {
+        if (vilk && vilk.aktiva) e.preventDefault();
+      }, { passive: false });
+
+      // Ilgs pieskāriens nedrīkst atvērt konteksta izvēlni
+      document.addEventListener("contextmenu", function (e) {
+        if (vilk && vilk.skariens) e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && vilk && vilk.aktiva) {
+          e.preventDefault();
+          beigtVilksanu(false);
+        }
+      });
+
+      function atceltGaidisanu() {
+        if (!vilk) return;
+        clearTimeout(vilk.taimeris);
+        vilk = null;
+      }
+
+      function saktVilksanu() {
+        if (!vilk || vilk.aktiva) return;
+        clearTimeout(vilk.taimeris);
+
+        const kartite = vilk.kartite;
+        const rect = kartite.getBoundingClientRect();
+        vilk.nobideX = vilk.x - rect.left;
+        vilk.nobideY = vilk.y - rect.top;
+        vilk.sakumaVecaks = kartite.parentNode;
+        vilk.sakumaNakamais = kartite.nextSibling;
+        vilk.sakumaKolonna = kartite.closest(".kolonna").dataset.kolonna;
+
+        // “Paceltā” kopija, kas seko rādītājam
+        const ena = kartite.cloneNode(true);
+        ena.classList.add("ena");
+        ena.removeAttribute("tabindex");
+        ena.removeAttribute("data-id");
+        ena.setAttribute("aria-hidden", "true");
+        ena.style.width = rect.width + "px";
+        // Kopija atrodas ārpus kolonnas, tāpēc nodod akcenta krāsu tieši
+        const stils = getComputedStyle(kartite.closest(".kolonna"));
+        ena.style.setProperty("--akcents-josla", stils.getPropertyValue("--akcents-josla"));
+        document.body.appendChild(ena);
+        vilk.ena = ena;
+
+        kartite.classList.add("vieta");
+        document.body.classList.add("velk");
+        vilk.aktiva = true;
+
+        if (window.getSelection) window.getSelection().removeAllRanges();
+
+        parvietotEnu();
+        atjaunotVietu();
+        vilk.kadrs = requestAnimationFrame(autoRitinasana);
+      }
+
+      function parvietotEnu() {
+        const x = vilk.x - vilk.nobideX;
+        const y = vilk.y - vilk.nobideY;
+        vilk.ena.style.transform = "translate(" + x + "px, " + y + "px) rotate(2deg) scale(1.03)";
+      }
+
+      // Pārvieto vietturi (oriģinālo kartīti) uz vietu zem rādītāja
+      function atjaunotVietu() {
+        const zem = document.elementFromPoint(vilk.x, vilk.y);
+        const kolonna = zem ? zem.closest(".kolonna") : null;
+
+        tafele.querySelectorAll(".kolonna.merkis").forEach(function (k) {
+          if (k !== kolonna) k.classList.remove("merkis");
+        });
+        if (!kolonna) return;
+        kolonna.classList.add("merkis");
+
+        const saraksts = kolonna.querySelector(".kartisu-saraksts");
+        const kartite = vilk.kartite;
+        const citas = Array.from(saraksts.children).filter(function (c) { return c !== kartite; });
+
+        let pirms = null;
+        for (const c of citas) {
+          const r = c.getBoundingClientRect();
+          if (vilk.y < r.top + r.height / 2) { pirms = c; break; }
+        }
+
+        if (pirms) {
+          if (kartite.parentNode !== saraksts || kartite.nextSibling !== pirms) {
+            saraksts.insertBefore(kartite, pirms);
+            atjaunotSkaitus();
+          }
+        } else if (saraksts.lastElementChild !== kartite) {
+          saraksts.appendChild(kartite);
+          atjaunotSkaitus();
+        }
+      }
+
+      // Ja velk pie ekrāna augšējās vai apakšējās malas, lapa ritinās
+      function autoRitinasana() {
+        if (!vilk || !vilk.aktiva) return;
+        let dy = 0;
+        if (vilk.y < RITINASANAS_MALA) {
+          dy = -Math.ceil((RITINASANAS_MALA - vilk.y) / 5);
+        } else if (vilk.y > window.innerHeight - RITINASANAS_MALA) {
+          dy = Math.ceil((vilk.y - (window.innerHeight - RITINASANAS_MALA)) / 5);
+        }
+        if (dy !== 0) {
+          window.scrollBy(0, dy);
+          atjaunotVietu();
+        }
+        vilk.kadrs = requestAnimationFrame(autoRitinasana);
+      }
+
+      function beigtVilksanu(saglabatIzmainas) {
+        const v = vilk;
+        vilk = null;
+
+        cancelAnimationFrame(v.kadrs);
+        if (v.ena) v.ena.remove();
+        v.kartite.classList.remove("vieta");
+        document.body.classList.remove("velk");
+        tafele.querySelectorAll(".kolonna.merkis").forEach(function (k) { k.classList.remove("merkis"); });
+
+        if (!saglabatIzmainas) {
+          // Atgriež kartīti sākotnējā vietā
+          v.sakumaVecaks.insertBefore(v.kartite, v.sakumaNakamais);
+          atjaunotSkaitus();
+          return;
+        }
+
+        const id = v.kartite.dataset.id;
+        stavoklis = nolasitNoDom();
+        saglabat();
+        attelot();
+        izgaismot(id);
+
+        const atrasta = atrastKartiti(id);
+        if (atrasta && atrasta.kolonna !== v.sakumaKolonna) {
+          pazinot("Kartīte „" + atrasta.kartite.nosaukums + "” pārvietota uz kolonnu " +
+            kolonnasNosaukums(atrasta.kolonna) + ".");
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // Sākums
+      // ------------------------------------------------------------------
+      izveidotKolonnas();
+      attelot();
+    })();
+  </script>
 </body>
 </html>
